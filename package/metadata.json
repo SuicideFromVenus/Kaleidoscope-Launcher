@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "MurderFromMars/SuicideFromVenus" }],
+        "Category": "System Information",
+        "Description": "Control-centre popup: KRunner search, colour schemes, wallpapers, quick controls and a live system monitor",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.kaleidoscope.plasmoid",
+        "License": "GPL-2.0-or-later",
+        "Name": "Kaleidoscope",
+        "Version": "0.2.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
