@@ -10,7 +10,7 @@ One popup for your entire KDE Plasma 6 desktop, with a live audio visualizer and
 ![Plasma 6](https://img.shields.io/badge/Plasma-6-00f0ff?style=for-the-badge&logo=kde&logoColor=white&labelColor=0d0d1a)
 ![Qt 6](https://img.shields.io/badge/Qt-6-ff2bd6?style=for-the-badge&logo=qt&logoColor=white&labelColor=0d0d1a)
 ![C++ + QML](https://img.shields.io/badge/C++%20%2B%20QML-b967ff?style=for-the-badge&labelColor=0d0d1a)
-![License](https://img.shields.io/badge/GPL--2.0--or--later-05ffa1?style=for-the-badge&labelColor=0d0d1a)
+![License](https://img.shields.io/badge/license-MIT-05ffa1?style=for-the-badge&labelColor=0d0d1a)
 
 <br>
 
@@ -78,7 +78,7 @@ Everything is tweakable in the widget's **Configure** dialog.
 ## 🚀 Install
 
 ```bash
-git clone <your-repo-url> kaleidoscope
+git clone https://github.com/SuicideFromVenus/kaleidoscope.git
 cd kaleidoscope
 ./install.sh
 ```
@@ -276,7 +276,7 @@ install.sh  Dependency resolution, build, and install
 
 <div align="center">
 
-**Built by [MurderFromMars / SuicideFromVenus](https://github.com/SuicideFromVenus)** · Licensed **GPL-2.0-or-later**
+**Built by [MurderFromMars / SuicideFromVenus](https://github.com/SuicideFromVenus)** · Licensed under the **[MIT License](LICENSE)**
 
 <sub>If Kaleidoscope made your desktop cooler, drop a ⭐</sub>
 
