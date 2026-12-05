@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=gradient&customColorList=12,20,24&text=KALEIDOSCOPE&fontSize=60&fontColor=ffffff&fontAlignY=38&desc=the%20control%20centre%20Plasma%20should%20have%20shipped%20with&descSize=18&descAlignY=60" alt="Kaleidoscope" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=gradient&customColorList=12,20,24&text=KALEIDOSCOPE&fontSize=60&fontColor=ffffff&fontAlignY=38&desc=the%20control%20center%20Plasma%20should%20have%20shipped%20with&descSize=18&descAlignY=60" alt="Kaleidoscope" width="100%"/>
 
 **Search. Theme. Wallpaper. Toggle. Monitor. Vibe.**<br>
 One popup for your entire KDE Plasma 6 desktop, with a live audio visualizer and real weather rolling over the glass.
@@ -36,19 +36,19 @@ Hit one button and the whole desktop is under your fingers.
 A single bar backed by **KRunner**: apps, System Settings pages, files, calculator, unit conversion, windows, and every runner you've enabled. Type a panel name (`themes`, `wifi`, `shutdown`) and it jumps straight there.
 
 ### 🎨 Themes
-Every installed colour scheme in a live-preview grid. Filter All / Dark / Light, flip light and dark in one click, and pick Plasma accent colours.
+Every installed color scheme in a live-preview grid. Filter All / Dark / Light, flip light and dark in one click, and pick Plasma accent colors.
 
 ### 🖼 Wallpapers
-Thumbnail grid of your wallpaper folder. Click one and it's your desktop. Sub-folders are optional, so it only shows what you point it at.
+Thumbnail grid of your wallpaper folder. Click one and it's your desktop. Subfolders are optional, so it only shows what you point it at.
 
 ### 🎚 Quick controls
-Wi-Fi, Bluetooth, night light, keep awake, power profile, volume and brightness. Tiles grey out and tell you why if a tool or device is missing.
+Wi-Fi, Bluetooth, night light, keep awake, power profile, volume and brightness. Tiles gray out and tell you why if a tool or device is missing.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🎛 Audio visualizer
-Mirrored bars with peak caps and glow, driven by **cava**, in your palette colours. Draw them over your live wallpaper, even in the panel icon.
+Mirrored bars with peak caps and glow, driven by **cava**, in your palette colors. Draw them over your live wallpaper, even in the panel icon.
 
 ### 📊 Live system monitor
 Dial or slim-bar gauges for CPU, memory, GPU, temperature and battery (⚡ while charging), plus network sparklines.
@@ -145,7 +145,7 @@ Sliders keep `←` `→` for adjusting their value, and the focused control gets
 | Tab | What's in it | Powered by |
 |:---|:---|:---|
 | **Home** | Weather, wallpaper + visualizer, gauges, network, now playing | KSysGuard, cava, MPRIS |
-| **Themes** | Every colour scheme, All/Dark/Light filter, light/dark switch, accent swatches | `plasma-apply-colorscheme` |
+| **Themes** | Every color scheme, All/Dark/Light filter, light/dark switch, accent swatches | `plasma-apply-colorscheme` |
 | **Wallpaper** | Images from your folder (**Configure → Shell**) | `plasma-apply-wallpaperimage` |
 | **Controls** | Toggles and sliders | `nmcli`, `rfkill`, `kwriteconfig6`, `wpctl`, PowerDevil (D-Bus), `powerprofilesctl` / PowerProfiles D-Bus (power-profiles-daemon, **tuned-ppd**) / `tuned-adm` |
 | **Audio** | Master volume, output device, per-app volume + mute | `pactl` (PipeWire or PulseAudio) |
@@ -153,7 +153,7 @@ Sliders keep `←` `→` for adjusting their value, and the focused control gets
 | **Settings** | ~20 System Settings shortcuts | `systemsettings` |
 | **Session** | Lock, sleep, log out, restart, shut down | `loginctl`, `systemctl`, Plasma's logout prompt |
 
-Each control uses one system tool. If it's missing, or the hardware isn't there, the tile greys out and says why. Log out / restart / shut down go through Plasma's own confirmation dialog. **Keep awake** holds a power-management and screensaver inhibition while the widget runs and releases itself if Plasma restarts. 🔒 All commands run with explicit argument lists, **never through a shell**.
+Each control uses one system tool. If it's missing, or the hardware isn't there, the tile grays out and says why. Log out / restart / shut down go through Plasma's own confirmation dialog. **Keep awake** holds a power-management and screensaver inhibition while the widget runs and releases itself if Plasma restarts. 🔒 All commands run with explicit argument lists, **never through a shell**.
 
 ---
 
@@ -162,35 +162,35 @@ Each control uses one system tool. If it's missing, or the hardware isn't there,
 Set it under **Configure → Shell → Wallpaper**: type a path or hit **Browse…**.
 
 - Only images **directly in that folder** show up by default.
-- Tick **Include sub-folders** to also scan two levels down.
+- Tick **Include subfolders** to also scan two levels down.
 - Leave it empty to use `~/Pictures/Wallpapers`, falling back to `~/Pictures`.
 
 ---
 
 ## 🎨 It matches your desktop
 
-Every colour follows your active **Plasma colour scheme and accent** and updates live. Switch schemes, change the accent, and nothing needs restarting.
+Every color follows your active **Plasma color scheme and accent** and updates live. Switch schemes, change the accent, and nothing needs restarting.
 
 | Role | Follows |
 |:---|:---|
 | Panel base | Window background |
 | Text, secondary text, gauge track | Window text (secondary and track are faded copies) |
-| Bars, gauges, glow, logo tint, graphs | Accent colour, as shades of itself |
-| Warning / critical | Scheme's neutral / negative text colours |
-| Battery charging | Scheme's positive text colour |
+| Bars, gauges, glow, logo tint, graphs | Accent color, as shades of itself |
+| Warning / critical | Scheme's neutral / negative text colors |
+| Battery charging | Scheme's positive text color |
 | Weather effects | A tint from the accent palette |
 
-Want your own look? Under **Configure → Appearance** every role has a **Custom** checkbox. **Reset all colours to Plasma** undoes everything in one click.
+Want your own look? Under **Configure → Appearance** every role has a **Custom** checkbox. **Reset all colors to Plasma** undoes everything in one click.
 
 <details>
 <summary><b>🌈 Palettes, glow & contrast details</b></summary>
 
 <br>
 
-- **Palette** (bars and gauges): *Plasma accent (shades)* is the default. *Plasma scheme colours* uses the scheme's highlight, link and visited-link colours. *Custom gradient* and *Rainbow* are there when you want to go loud.
-- **Glow shade:** follows your palette by default. Give it its own colour under **Configure → Appearance**.
-- Colours are read from the Window colour set no matter where the widget is drawn, so the panel icon and the popup always agree.
-- On a custom glass or solid base, text flips light or dark automatically if the scheme's text would be hard to read (unless you set the text colour yourself). *Transparent* sits on your wallpaper, so it uses the scheme's text colour.
+- **Palette** (bars and gauges): *Plasma accent (shades)* is the default. *Plasma scheme colors* uses the scheme's highlight, link and visited-link colors. *Custom gradient* and *Rainbow* are there when you want to go loud.
+- **Glow shade:** follows your palette by default. Give it its own color under **Configure → Appearance**.
+- Colors are read from the Window color set no matter where the widget is drawn, so the panel icon and the popup always agree.
+- On a custom glass or solid base, text flips light or dark automatically if the scheme's text would be hard to read (unless you set the text color yourself). *Transparent* sits on your wallpaper, so it uses the scheme's text color.
 
 </details>
 
@@ -250,7 +250,7 @@ On by default. Turn it off under **Configure → Weather** and nothing is fetche
 
 ```text
 plugin/     C++ QML module (org.kaleidoscope.audio)
-            cava spectrum · battery · wallpaper · command runner · colour schemes
+            cava spectrum · battery · wallpaper · command runner · color schemes
             wallpaper folder · MPRIS · keep-awake · KRunner search
 package/    The plasmoid (QML)
 install.sh  Dependency resolution, build, and install
@@ -267,9 +267,9 @@ install.sh  Dependency resolution, build, and install
 | `kpackagetool6 not found` | You need Plasma 6. Install `plasma-workspace` / `kpackage` for your distro |
 | Search only shows "Panels" | KRunner dev files were missing at build time. Install `krunner` / `kf6-krunner-devel` / `libkf6runner-dev`, re-run `./install.sh`, log out and in |
 | Popup shows the dashboard and a note | Helper plugin isn't installed or isn't on `QML_IMPORT_PATH`. Re-run `./install.sh`, log out and back in |
-| A control is greyed out | Read its subtitle: it names the missing tool. Install it and reopen the popup |
-| Accent swatches say they failed | `plasma-apply-colorscheme --accent-color` needs a Plasma 6 release with accent colours. Update Plasma, or set the accent in System Settings |
-| Wallpaper tab is empty | Set the folder under **Configure → Shell**. Images in sub-folders need **Include sub-folders** ticked |
+| A control is grayed out | Read its subtitle: it names the missing tool. Install it and reopen the popup |
+| Accent swatches say they failed | `plasma-apply-colorscheme --accent-color` needs a Plasma 6 release with accent colors. Update Plasma, or set the accent in System Settings |
+| Wallpaper tab is empty | Set the folder under **Configure → Shell**. Images in subfolders need **Include subfolders** ticked |
 | Settings tile opens the wrong page | A module ID differs on your distro. Use the search bar (KRunner lists every page) or "Open all settings" |
 
 ---
