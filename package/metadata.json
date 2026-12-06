@@ -6,9 +6,9 @@
         "Description": "Control-centre popup: KRunner search, colour schemes, wallpapers, quick controls and a live system monitor",
         "Icon": "utilities-system-monitor",
         "Id": "org.kaleidoscope.plasmoid",
-        "License": "GPL-2.0-or-later",
+        "License": "MIT",
         "Name": "Kaleidoscope",
-        "Version": "0.2.0"
+        "Version": "1"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }
