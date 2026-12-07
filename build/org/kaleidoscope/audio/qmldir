@@ -1,0 +1,7 @@
+module org.kaleidoscope.audio
+linktarget kaleidoscopeaudio
+optional plugin kaleidoscopeaudio
+classname org_kaleidoscope_audioPlugin
+typeinfo kaleidoscopeaudio.qmltypes
+prefer :/org/kaleidoscope/audio/
+

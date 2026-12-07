@@ -8,7 +8,7 @@
         "Id": "org.kaleidoscope.plasmoid",
         "License": "MIT",
         "Name": "Kaleidoscope",
-        "Version": "1"
+        "Version": "2"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

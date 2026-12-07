@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="/org/kaleidoscope/audio">/home/trash/Downloads/kaleidoscope/build/org/kaleidoscope/audio</file>
+
+  </qresource>
+</RCC>

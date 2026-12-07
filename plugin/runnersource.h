@@ -44,6 +44,7 @@ Q_SIGNALS:
     void busyChanged();
 
 private:
+    void syncBusy();
     struct Private;
     std::unique_ptr<Private> d;
 

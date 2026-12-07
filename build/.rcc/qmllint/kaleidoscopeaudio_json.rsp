@@ -1,0 +1,13 @@
+--bare
+-I
+/home/trash/Downloads/kaleidoscope/build
+-I
+/home/trash/Downloads/kaleidoscope/build/org/kaleidoscope/audio
+-I
+/home/trash/Downloads/kaleidoscope/build
+-I
+/usr/lib64/qt6/qml
+--resource
+/home/trash/Downloads/kaleidoscope/build/.qt/rcc/qmake_org_kaleidoscope_audio.qrc
+--json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_qmllint.json

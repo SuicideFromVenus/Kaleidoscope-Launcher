@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/org/kaleidoscope/audio">
+    <file alias="qmldir">/home/trash/Downloads/kaleidoscope/build/org/kaleidoscope/audio/qmldir</file>
+  </qresource>
+</RCC>
+

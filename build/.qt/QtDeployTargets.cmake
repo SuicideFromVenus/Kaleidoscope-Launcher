@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_kaleidoscopeaudio_FILE /home/trash/Downloads/kaleidoscope/build/org/kaleidoscope/audio/libkaleidoscopeaudio.so)
+set(__QT_DEPLOY_TARGET_kaleidoscopeaudio_TYPE MODULE_LIBRARY)

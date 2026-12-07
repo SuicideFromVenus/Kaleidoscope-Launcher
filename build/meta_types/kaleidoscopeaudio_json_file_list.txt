@@ -1,0 +1,10 @@
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_batterysource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_cavasource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_commandrunner.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_foldersource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_inhibitsource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_mediasource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_runnersource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_schemesource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/../EWIEGA46WW/moc_wallpapersource.cpp.json
+/home/trash/Downloads/kaleidoscope/build/kaleidoscopeaudio_autogen/include/kaleidoscopeaudio_org_kaleidoscope_audioPlugin.moc.json

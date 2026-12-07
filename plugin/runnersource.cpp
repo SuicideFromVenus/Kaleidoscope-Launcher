@@ -87,11 +87,12 @@ RunnerSource::RunnerSource(QObject *parent)
         Q_EMIT resultsChanged();
     });
 
-    connect(d->manager, &KRunner::RunnerManager::queryFinished, this, [this] {
-        if (m_busy) {
-            m_busy = false;
-            Q_EMIT busyChanged();
-        }
+    // `busy` follows KRunner's own `querying` state. It only turns false once
+    // every runner has finished the *current* query. (queryFinished is not
+    // usable for this: starting a new query emits it for the old, cancelled
+    // one, which made `busy` drop while the new query had only just started.)
+    connect(d->manager, &KRunner::RunnerManager::queryingChanged, this, [this] {
+        syncBusy();
     });
 #endif
 }
@@ -104,6 +105,24 @@ bool RunnerSource::available() const
     return true;
 #else
     return false;
+#endif
+}
+
+void RunnerSource::syncBusy()
+{
+#ifdef HAVE_KRUNNER
+    const bool now = !m_query.isEmpty() && d->manager->querying();
+    if (now) {
+        if (!d->watchdog->isActive()) {
+            d->watchdog->start();
+        }
+    } else {
+        d->watchdog->stop();
+    }
+    if (m_busy != now) {
+        m_busy = now;
+        Q_EMIT busyChanged();
+    }
 #endif
 }
 
@@ -121,12 +140,11 @@ void RunnerSource::setQuery(const QString &q)
         return;
     }
 #ifdef HAVE_KRUNNER
-    if (!m_busy) {
-        m_busy = true;
-        Q_EMIT busyChanged();
-    }
     d->watchdog->start();
     d->manager->launchQuery(t);
+    // launchQuery flips `querying` synchronously, but if the previous query
+    // was still running it stays true and emits nothing, so read it directly.
+    syncBusy();
 #endif
 }
 

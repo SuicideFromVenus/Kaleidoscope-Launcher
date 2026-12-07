@@ -10,6 +10,7 @@ Item {
     readonly property bool busy: src.busy
     readonly property var results: src.results
     signal updated()
+    signal resultsArrived()
 
     function run(i) { return src.run(i) }
     function clear() { query = ""; src.clear() }
@@ -17,7 +18,7 @@ Item {
 
     RunnerSource {
         id: src
-        onResultsChanged: b.updated()
+        onResultsChanged: { b.updated(); b.resultsArrived() }
         onBusyChanged: b.updated()
     }
 }

@@ -47,6 +47,10 @@ Item {
         target: runnerLoader.item
         ignoreUnknownSignals: true
         function onUpdated() { shell.rebuild() }
+        function onResultsArrived() {
+            shell.lastResultAt = Date.now()
+            shell.stale = false
+        }
     }
     readonly property bool pluginMissing: runnerLoader.status === Loader.Error
     readonly property bool runnerAvailable: runnerLoader.item !== null && runnerLoader.item.available
@@ -55,6 +59,16 @@ Item {
 
     // ---- search ----------------------------------------------------------
     property bool userMoved: false
+    // Enter was pressed before KRunner had answered for the current text.
+    property bool pendingEnter: false
+    property double pendingSince: 0
+    // `stale`: the query was sent but no results have come back for it yet,
+    // so the list on screen belongs to an older query. KRunner's own "busy"
+    // flag can say "done" before that happens, so it can't be trusted alone.
+    property bool stale: false
+    property string lastPushed: ""
+    property double pushAt: 0
+    property double lastResultAt: 0
     readonly property string queryText: search.text.trim()
     // Read straight from the field: bindings and signal handlers don't run in a
     // guaranteed order, and these functions run from a text-changed handler.
@@ -88,18 +102,73 @@ Item {
     Timer {
         id: debounce
         interval: 90
-        onTriggered: if (runnerLoader.item) runnerLoader.item.query = search.text
+        onTriggered: shell.pushQuery()
     }
 
     function onSearchChanged() {
         userMoved = false
+        pendingEnter = false
+        enterPoll.stop()
         if (currentQuery().length === 0) {
             debounce.stop()
+            lastPushed = ""
+            stale = false
             if (runnerLoader.item) runnerLoader.item.clear()
             rebuild()
         } else {
             rebuild()               // local "Panels" matches are instant
             debounce.restart()
+        }
+    }
+
+    // Send the current text to KRunner now.
+    function pushQuery() {
+        var r = runnerLoader.item
+        if (!r) return
+        var t = currentQuery()
+        if (t !== lastPushed) {
+            lastPushed = t
+            stale = t.length > 0
+            pushAt = Date.now()
+        }
+        r.query = search.text
+    }
+
+    // Are the results on screen the final answer for the current text?
+    function enterReady() {
+        var r = runnerLoader.item
+        if (!r) return true
+        if (r.busy) return false
+        var now = Date.now()
+        // Sent but nothing came back: give KRunner a moment, then accept that
+        // there may simply be no runner results (panel matches still count).
+        if (stale) return now - pushAt > 600
+        return now - lastResultAt > 120
+    }
+
+    // Enter in the search field. The list on screen can be stale (the query is
+    // debounced and KRunner answers asynchronously), so instead of running
+    // whatever is highlighted, wait until the results are for this text.
+    function accept() {
+        if (currentQuery().length === 0) return
+        if (debounce.running) { debounce.stop(); pushQuery() }
+        if (enterReady()) { activate(results.currentIndex); return }
+        pendingEnter = true
+        pendingSince = Date.now()
+        enterPoll.start()
+    }
+
+    Timer {
+        id: enterPoll
+        interval: 40
+        repeat: true
+        onTriggered: {
+            if (!shell.pendingEnter) { stop(); return }
+            if (shell.enterReady() || Date.now() - shell.pendingSince > 1500) {
+                stop()
+                shell.pendingEnter = false
+                shell.activate(results.currentIndex)
+            }
         }
     }
 
@@ -181,7 +250,7 @@ Item {
             onMoveDown: { if (shell.queryText.length === 0) shell.navigate(true); else { shell.userMoved = true; results.move(1) } }
             onMoveUp: { if (shell.queryText.length === 0) shell.navigate(false); else { shell.userMoved = true; results.move(-1) } }
             onNavigate: forward => shell.navigate(forward)
-            onAccepted: shell.activate(results.currentIndex)
+            onAccepted: shell.accept()
             onEscaped: {
                 if (text.length > 0) text = ""
                 else shell.closeRequested()

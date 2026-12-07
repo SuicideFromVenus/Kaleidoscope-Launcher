@@ -11,6 +11,11 @@ One popup for your entire KDE Plasma 6 desktop, with a live audio visualizer and
 ![Qt 6](https://img.shields.io/badge/Qt-6-ff2bd6?style=for-the-badge&logo=qt&logoColor=white&labelColor=0d0d1a)
 ![C++ + QML](https://img.shields.io/badge/C++%20%2B%20QML-b967ff?style=for-the-badge&labelColor=0d0d1a)
 ![License](https://img.shields.io/badge/license-MIT-05ffa1?style=for-the-badge&labelColor=0d0d1a)
+![Terra](https://img.shields.io/badge/packaged%20on-Terra-ff9d3b?style=for-the-badge&labelColor=0d0d1a)
+
+<br>
+
+🎉 **Kaleidoscope is now officially packaged on [Terra](https://docs.terrapkg.com)!** Install it and get updates straight from `dnf`. [Jump to install →](#-install)
 
 <br>
 
@@ -77,6 +82,24 @@ Everything is tweakable in the widget's **Configure** dialog.
 
 ## 🚀 Install
 
+### 📦 From Terra (Fedora and friends, recommended)
+
+Kaleidoscope is officially packaged on [Terra](https://docs.terrapkg.com), so it installs and updates like any other package. If you haven't enabled Terra yet:
+
+```bash
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+```
+
+Then install the widget:
+
+```bash
+sudo dnf install kaleidoscope
+```
+
+Updates arrive with your regular `sudo dnf upgrade`. Log out and back in once so Plasma picks up the plugin path, then add **Kaleidoscope** to your desktop or panel. 🎉
+
+### 🛠 From source (any distro)
+
 ```bash
 git clone https://github.com/SuicideFromVenus/kaleidoscope.git
 cd kaleidoscope
@@ -99,6 +122,8 @@ The installer detects your distro and pulls in what it needs:
 ./install.sh --no-deps    # skip system packages (you handle them)
 ./install.sh --uninstall  # remove the widget and plugin
 ```
+
+Installed from Terra? Remove it with `sudo dnf remove kaleidoscope`.
 
 <details>
 <summary><b>📋 Requirements & notes</b></summary>
