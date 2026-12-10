@@ -17,6 +17,10 @@ KCM.SimpleKCM {
     property bool cfg_showTitle
     property string cfg_backgroundStyle
     property int cfg_backgroundOpacity
+    property int cfg_glassTint
+    property int cfg_glassBorder
+    property int cfg_glassBorderWidth
+    property int cfg_glassSheen
     property int cfg_cornerRadius
     property string cfg_baseColor
     property bool cfg_accentTint
@@ -183,12 +187,6 @@ KCM.SimpleKCM {
             opacity: 0.7
             Layout.maximumWidth: Kirigami.Units.gridUnit * 22
         }
-        QQC2.CheckBox {
-            text: "Tint the glass panel with the accent palette"
-            enabled: page.cfg_backgroundStyle === "glass"
-            checked: page.cfg_accentTint
-            onToggled: page.cfg_accentTint = checked
-        }
         ColorRole {
             Kirigami.FormData.label: "Base colour:"
             autoColor: scheme.window
@@ -199,8 +197,40 @@ KCM.SimpleKCM {
         }
         CfgSlider {
             Kirigami.FormData.label: "Background opacity:"
+            enabled: page.cfg_backgroundStyle === "glass"
             from: 0; to: 100; value: page.cfg_backgroundOpacity; suffix: "%"
             onPicked: v => page.cfg_backgroundOpacity = v
+        }
+        QQC2.CheckBox {
+            Kirigami.FormData.label: "Glass tint:"
+            text: "Tint the glass with the accent palette"
+            enabled: page.cfg_backgroundStyle === "glass"
+            checked: page.cfg_accentTint
+            onToggled: page.cfg_accentTint = checked
+        }
+        CfgSlider {
+            Kirigami.FormData.label: "Tint strength:"
+            enabled: page.cfg_backgroundStyle === "glass" && page.cfg_accentTint
+            from: 0; to: 100; value: page.cfg_glassTint; suffix: "%"
+            onPicked: v => page.cfg_glassTint = v
+        }
+        CfgSlider {
+            Kirigami.FormData.label: "Edge highlight:"
+            enabled: page.cfg_backgroundStyle === "glass"
+            from: 0; to: 100; value: page.cfg_glassBorder; suffix: "%"
+            onPicked: v => page.cfg_glassBorder = v
+        }
+        CfgSlider {
+            Kirigami.FormData.label: "Edge width:"
+            enabled: page.cfg_backgroundStyle === "glass" && page.cfg_glassBorder > 0
+            from: 1; to: 4; value: page.cfg_glassBorderWidth; suffix: " px"
+            onPicked: v => page.cfg_glassBorderWidth = v
+        }
+        CfgSlider {
+            Kirigami.FormData.label: "Sheen:"
+            enabled: page.cfg_backgroundStyle === "glass"
+            from: 0; to: 100; value: page.cfg_glassSheen; suffix: "%"
+            onPicked: v => page.cfg_glassSheen = v
         }
         CfgSlider {
             Kirigami.FormData.label: "Corner radius:"

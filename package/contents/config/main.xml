@@ -17,6 +17,10 @@
     <entry name="showTitle" type="Bool"><default>true</default></entry>
     <entry name="backgroundStyle" type="String"><default>plasma</default></entry>
     <entry name="backgroundOpacity" type="Int"><default>62</default></entry>
+    <entry name="glassTint" type="Int"><default>40</default></entry>
+    <entry name="glassBorder" type="Int"><default>14</default></entry>
+    <entry name="glassBorderWidth" type="Int"><default>1</default></entry>
+    <entry name="glassSheen" type="Int"><default>10</default></entry>
     <entry name="cornerRadius" type="Int"><default>12</default></entry>
     <entry name="baseColor" type="String"><default>#0e0b1f</default></entry>
     <entry name="glowCustom" type="Bool"><default>false</default></entry>
